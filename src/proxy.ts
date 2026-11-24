@@ -145,7 +145,7 @@ const NEW_SITE_EXACT = new Set([
   '/', '/about', '/advertise', '/press', '/suggest',
   '/contact', '/editorial-policy', '/privacy-policy',
   '/terms', '/cookies', '/disclaimer',
-  '/favicon.ico', '/robots.txt',
+  '/favicon.ico', '/robots.txt', '/ads.txt',
 ]);
 
 /**
@@ -245,6 +245,7 @@ export async function proxy(req: NextRequest) {
     pathname.startsWith('/static') ||
     pathname === '/favicon.ico' ||
     pathname === '/robots.txt' ||
+    pathname === '/ads.txt' ||
     pathname.startsWith('/sitemap');
 
   if (isMaintenanceMode() && !isAdminRoute && !isApiRoute && !isExcludedFromMaintenance) {
