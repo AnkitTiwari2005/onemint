@@ -5,12 +5,12 @@
  * and client <ins> ad slots stay synchronized even if build-time host
  * environment variables lag behind a publisher migration.
  */
-export const ADSENSE_SELLER_ID = 'pub-5062258510836143';
-export const ADSENSE_PUB_ID = 'ca-pub-5062258510836143';
+export const ADSENSE_SELLER_ID = 'pub-3258654728335457';
+export const ADSENSE_PUB_ID = 'ca-pub-3258654728335457';
 export const ADSENSE_SCRIPT_SRC =
-  'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5062258510836143';
+  'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3258654728335457';
 export const ADSENSE_TXT_LINE =
-  'google.com, pub-5062258510836143, DIRECT, f08c47fec0942fa0';
+  'google.com, pub-3258654728335457, DIRECT, f08c47fec0942fa0';
 
 const DEPRECATED_SLOTS = new Set([
   '1992171265',

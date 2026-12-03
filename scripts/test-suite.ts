@@ -398,20 +398,20 @@ async function run() {
     assert.ok(code.includes('minHeight'));
   });
 
-  await test('AdSense Migration Guard: unified ca-pub-5062258510836143 across layout, ads.txt, AdSlot, HomePageClient, and proxy', () => {
+  await test('AdSense Migration Guard: unified ca-pub-3258654728335457 across layout, ads.txt, AdSlot, HomePageClient, and proxy', () => {
     const layoutCode = fs.readFileSync(path.resolve(process.cwd(), 'src/app/layout.tsx'), 'utf8');
     const adsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/ads.txt'), 'utf8');
     const adSlotCode = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AdSlot.tsx'), 'utf8');
     const homeCode = fs.readFileSync(path.resolve(process.cwd(), 'src/components/HomePageClient.tsx'), 'utf8');
     const proxyCode = fs.readFileSync(path.resolve(process.cwd(), 'src/proxy.ts'), 'utf8');
 
-    assert.equal(ADSENSE_SELLER_ID, 'pub-5062258510836143');
-    assert.equal(ADSENSE_PUB_ID, 'ca-pub-5062258510836143');
+    assert.equal(ADSENSE_SELLER_ID, 'pub-3258654728335457');
+    assert.equal(ADSENSE_PUB_ID, 'ca-pub-3258654728335457');
     assert.equal(
       ADSENSE_SCRIPT_SRC,
-      'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5062258510836143'
+      'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3258654728335457'
     );
-    assert.equal(ADSENSE_TXT_LINE, 'google.com, pub-5062258510836143, DIRECT, f08c47fec0942fa0');
+    assert.equal(ADSENSE_TXT_LINE, 'google.com, pub-3258654728335457, DIRECT, f08c47fec0942fa0');
 
     // Deprecated slot IDs must be rejected cleanly
     assert.equal(sanitizeAdSlotId('1992171265'), undefined);
