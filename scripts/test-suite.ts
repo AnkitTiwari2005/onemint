@@ -9,6 +9,13 @@ import robots from '../src/app/robots';
 import { generateRssFeedXml } from '../src/lib/feed-generator';
 import { evaluateInitialConsent, getConsentInitScript } from '../src/lib/consent';
 import {
+  ADSENSE_PUB_ID,
+  ADSENSE_SCRIPT_SRC,
+  ADSENSE_SELLER_ID,
+  ADSENSE_TXT_LINE,
+  sanitizeAdSlotId,
+} from '../src/lib/adsense';
+import {
   HOME_LOAN_BOUNDS,
   SIP_BOUNDS,
   INCOME_TAX_BOUNDS,
@@ -389,6 +396,45 @@ async function run() {
     const code = fs.readFileSync(adSlotPath, 'utf8');
     assert.ok(code.includes('MIN_HEIGHTS'));
     assert.ok(code.includes('minHeight'));
+  });
+
+  await test('AdSense Migration Guard: unified ca-pub-5062258510836143 across layout, ads.txt, AdSlot, HomePageClient, and proxy', () => {
+    const layoutCode = fs.readFileSync(path.resolve(process.cwd(), 'src/app/layout.tsx'), 'utf8');
+    const adsTxt = fs.readFileSync(path.resolve(process.cwd(), 'public/ads.txt'), 'utf8');
+    const adSlotCode = fs.readFileSync(path.resolve(process.cwd(), 'src/components/AdSlot.tsx'), 'utf8');
+    const homeCode = fs.readFileSync(path.resolve(process.cwd(), 'src/components/HomePageClient.tsx'), 'utf8');
+    const proxyCode = fs.readFileSync(path.resolve(process.cwd(), 'src/proxy.ts'), 'utf8');
+
+    assert.equal(ADSENSE_SELLER_ID, 'pub-5062258510836143');
+    assert.equal(ADSENSE_PUB_ID, 'ca-pub-5062258510836143');
+    assert.equal(
+      ADSENSE_SCRIPT_SRC,
+      'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5062258510836143'
+    );
+    assert.equal(ADSENSE_TXT_LINE, 'google.com, pub-5062258510836143, DIRECT, f08c47fec0942fa0');
+
+    // Deprecated slot IDs must be rejected cleanly
+    assert.equal(sanitizeAdSlotId('1992171265'), undefined);
+    assert.equal(sanitizeAdSlotId('  '), undefined);
+    assert.equal(sanitizeAdSlotId('9876543210'), '9876543210');
+
+    assert.ok(layoutCode.includes('ADSENSE_SCRIPT_SRC'));
+    assert.ok(layoutCode.includes("'google-adsense-account': ADSENSE_PUB_ID"));
+    assert.ok(!layoutCode.includes('9948709371742259'));
+
+    assert.equal(adsTxt.trim(), ADSENSE_TXT_LINE);
+    assert.ok(!adsTxt.includes('9948709371742259'));
+
+    assert.ok(adSlotCode.includes('ADSENSE_PUB_ID'));
+    assert.ok(adSlotCode.includes('sanitizeAdSlotId'));
+    assert.ok(!adSlotCode.includes('9948709371742259'));
+
+    assert.ok(homeCode.includes('ADSENSE_PUB_ID'));
+    assert.ok(homeCode.includes('HAS_IN_FEED_AD'));
+    assert.ok(!homeCode.includes('-7h+er-j-q+3j'), 'Must not fall back to deprecated account layout key');
+    assert.ok(!homeCode.includes('9948709371742259'));
+
+    assert.ok(proxyCode.includes("'/ads.txt'"));
   });
 
   await test('ArticleBodyClient is a Server Component (no use client directive)', () => {

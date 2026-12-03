@@ -10,7 +10,7 @@
  * - No useEffect article fetch (instant render, no skeleton flash)
  */
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
@@ -27,11 +27,15 @@ import { cn } from '@/lib/cn';
 import { trackEvent } from '@/lib/analytics';
 import type { Article } from '@/data/articles';
 import { AdSlot } from '@/components/AdSlot';
+import { ADSENSE_PUB_ID, sanitizeAdSlotId } from '@/lib/adsense';
 
 
-const IN_FEED_SLOT       = process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_FEED;
+const IN_FEED_SLOT       = sanitizeAdSlotId(process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_FEED);
 const IN_FEED_LAYOUT_KEY = process.env.NEXT_PUBLIC_ADSENSE_IN_FEED_LAYOUT_KEY;
-const PUB_ID             = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID;
+const PUB_ID             = ADSENSE_PUB_ID;
+const HAS_IN_FEED_AD     =
+  process.env.NODE_ENV !== 'production' ||
+  Boolean(PUB_ID && IN_FEED_SLOT && IN_FEED_LAYOUT_KEY);
 
 /**
  * InFeedAd — renders the in-feed native ad unit between category rows.
@@ -39,10 +43,22 @@ const PUB_ID             = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID;
  * In dev mode falls back to AdSlot placeholder.
  */
 function InFeedAd() {
+  const pushed = useRef(false);
+
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'production') return;
+    if (!PUB_ID || !IN_FEED_SLOT || !IN_FEED_LAYOUT_KEY || pushed.current) return;
+    pushed.current = true;
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({});
+    } catch { /* AdSense not loaded yet */ }
+  }, []);
+
   if (process.env.NODE_ENV !== 'production') {
     return <AdSlot slotId={IN_FEED_SLOT} format="infeed" label="In-feed (between categories)" />;
   }
-  if (!PUB_ID || !IN_FEED_SLOT) return null;
+  if (!PUB_ID || !IN_FEED_SLOT || !IN_FEED_LAYOUT_KEY) return null;
   return (
     <div aria-label="Advertisement">
       <p style={{ fontFamily: 'var(--font-ui)', fontSize: 12, color: 'var(--color-ink-tertiary)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4, textAlign: 'center' }}>
@@ -52,15 +68,9 @@ function InFeedAd() {
         className="adsbygoogle"
         style={{ display: 'block' }}
         data-ad-format="fluid"
-        data-ad-layout-key={IN_FEED_LAYOUT_KEY ?? '-7h+er-j-q+3j'}
+        data-ad-layout-key={IN_FEED_LAYOUT_KEY}
         data-ad-client={PUB_ID}
         data-ad-slot={IN_FEED_SLOT}
-      />
-      {/* Push is handled by AdSlot's useEffect; InFeedAd is SSR-safe (no window access) */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html: '(adsbygoogle = window.adsbygoogle || []).push({});',
-        }}
       />
     </div>
   );
@@ -337,7 +347,7 @@ export function HomePageClient({ articles, trendingSlugs = [], mostReadSlugs = [
                 {catArticles.map((article, i) => {
                   // For the 2nd category row, swap the 4th card with the In-Feed Ad
                   // This places the ad inside the grid, constraining its width and height to match a card perfectly.
-                  if (catIndex === 1 && i === 3) {
+                  if (HAS_IN_FEED_AD && catIndex === 1 && i === 3) {
                     return (
                       <motion.div key="in-feed-ad" variants={cardVariants} data-motion="true" className="w-full h-full min-h-[300px] flex flex-col justify-center">
                         <InFeedAd />

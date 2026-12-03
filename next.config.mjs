@@ -207,13 +207,13 @@ const nextConfig = {
               // Styles: self + inline (Recharts, dynamic styles)
               "style-src 'self' 'unsafe-inline' https://www.gstatic.com",
               // Images: self + Cloudinary + Supabase + R2 + Unsplash + Google + AdSense
-              "img-src 'self' data: blob: https://res.cloudinary.com https://*.supabase.co https://*.r2.dev https://images.unsplash.com https://www.google.com https://www.google.co.in https://www.gstatic.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.google-analytics.com https://*.analytics.google.com",
+              "img-src 'self' data: blob: https://res.cloudinary.com https://*.supabase.co https://*.r2.dev https://images.unsplash.com https://www.google.com https://www.google.co.in https://*.gstatic.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.adtrafficquality.google https://*.google-analytics.com https://*.analytics.google.com",
               // Fonts: self + data:
               "font-src 'self' data:",
               // Connections: self + Supabase + GA4 + Typesense + AdSense/DoubleClick/AdTrafficQuality
               "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://region1.google-analytics.com https://*.typesense.net https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.co.in https://www.google.com",
               // Frames: AdSense iframes + Google Funding Choices
-              "frame-src https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://www.google.com https://www.google.co.in https://fundingchoicesmessages.google.com",
+              "frame-src https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://www.google.com https://www.google.co.in https://fundingchoicesmessages.google.com",
               // Workers: Service Worker
               "worker-src 'self' blob:",
               "object-src 'none'",

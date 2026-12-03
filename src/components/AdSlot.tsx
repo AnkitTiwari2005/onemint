@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { ADSENSE_PUB_ID, sanitizeAdSlotId } from '@/lib/adsense';
 
 interface AdSlotProps {
   /** Unique ad slot ID from your AdSense account e.g. "1234567890" */
@@ -21,7 +22,7 @@ interface AdSlotProps {
   maxHeight?: string | number;
 }
 
-const PUB_ID = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID; // e.g. "ca-pub-XXXXXXXXXXXXXXXX"
+const PUB_ID = ADSENSE_PUB_ID;
 
 /**
  * AdSlot — renders a Google AdSense ad unit.
@@ -31,17 +32,18 @@ const PUB_ID = process.env.NEXT_PUBLIC_ADSENSE_PUB_ID; // e.g. "ca-pub-XXXXXXXXX
  * In production without PUB_ID or slotId: renders nothing (fail-safe).
  */
 export function AdSlot({ slotId, format = 'auto', label = 'Advertisement', className = '', maxHeight }: AdSlotProps) {
+  const cleanSlotId = sanitizeAdSlotId(slotId);
   const ref = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
 
   useEffect(() => {
-    if (!PUB_ID || !slotId || pushed.current) return;
+    if (!PUB_ID || !cleanSlotId || pushed.current) return;
     pushed.current = true;
     try {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({});
     } catch { /* AdSense not loaded yet */ }
-  }, [slotId]);
+  }, [cleanSlotId]);
 
   // Development mode — placeholder so layout can be validated without real ads
   if (process.env.NODE_ENV !== 'production') {
@@ -74,14 +76,14 @@ export function AdSlot({ slotId, format = 'auto', label = 'Advertisement', class
           Ad Placeholder
         </p>
         <p style={{ fontFamily: 'var(--font-ui)', fontSize: 10, color: '#B45309', margin: 0 }}>
-          {label} · {formatLabel[format] ?? format} · slot: {slotId ?? 'not set'}
+          {label} · {formatLabel[format] ?? format} · slot: {cleanSlotId ?? 'not set'}
         </p>
       </div>
     );
   }
 
   // No pub ID or slot configured — render nothing
-  if (!PUB_ID || !slotId) return null;
+  if (!PUB_ID || !cleanSlotId) return null;
 
 const MIN_HEIGHTS: Record<string, number> = {
   auto: 250,
@@ -103,7 +105,7 @@ const MIN_HEIGHTS: Record<string, number> = {
           className="adsbygoogle"
           style={{ display: 'block', maxHeight: maxHeight ?? 480 }}
           data-ad-client={PUB_ID}
-          data-ad-slot={slotId}
+          data-ad-slot={cleanSlotId}
           data-ad-format="autorelaxed"
         />
       </div>
@@ -121,7 +123,7 @@ const MIN_HEIGHTS: Record<string, number> = {
         className="adsbygoogle"
         style={{ display: 'block', maxHeight: maxHeight ?? (format === 'auto' ? 280 : undefined) }}
         data-ad-client={PUB_ID}
-        data-ad-slot={slotId}
+        data-ad-slot={cleanSlotId}
         data-ad-format={format === 'infeed' ? 'fluid' : format}
         data-full-width-responsive="true"
       />

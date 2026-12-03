@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Save, CheckCircle2, Loader2 } from 'lucide-react';
+import { ADSENSE_PUB_ID } from '@/lib/adsense';
 
 type SettingsState = {
   siteName: string;
@@ -31,7 +32,7 @@ const DEFAULTS: SettingsState = {
   siteUrl: 'https://www.onemint.com',
   twitterHandle: '@OneMint',
   gaTrackingId: '',
-  adsensePublisherId: '',
+  adsensePublisherId: ADSENSE_PUB_ID,
   newsletterProvider: 'Brevo',
   newsletterApiKey: '',
   newsletterListId: '',
@@ -149,7 +150,7 @@ export default function AdminSettingsPage() {
       <Section title="Analytics & Ads">
         {[
           { label: 'Google Analytics ID', key: 'gaTrackingId', help: 'Format: G-XXXXXXXXXX' },
-          { label: 'AdSense Publisher ID', key: 'adsensePublisherId', help: 'Format: ca-pub-XXXXXXXXXXXXXXXX' },
+          { label: 'AdSense Publisher ID', key: 'adsensePublisherId', help: `Format: ca-pub-XXXXXXXXXXXXXXXX (active in code: ${ADSENSE_PUB_ID})` },
         ].map(({ label, key, help }) => (
           <Field key={key} label={label} help={help}>
             <input value={String(settings[key as keyof SettingsState])} onChange={(e) => set(key as keyof SettingsState, e.target.value)} style={inputStyle} placeholder="Paste your ID here…" />

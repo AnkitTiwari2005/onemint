@@ -392,10 +392,14 @@ All secrets are declared in `.env.local` for local execution and injected into H
 | `NEXT_PUBLIC_TYPESENSE_SEARCH_API_KEY`| Public | Read-only Typesense search API key |
 | `NEXT_PUBLIC_TYPESENSE_HOST` | Public | Typesense cluster hostname |
 | `ANALYTICS_SALT_SECRET` | Server | 32+ char secret for daily-rotating visitor HMAC hashing |
-| `NEXT_PUBLIC_ADSENSE_PUB_ID` | Public | Google AdSense publisher ID (`ca-pub-...`) |
+| `NEXT_PUBLIC_ADSENSE_PUB_ID` | Public | Google AdSense publisher ID (`ca-pub-...`, enforced via `src/lib/adsense.ts`) |
+| `NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE_MID` | Public | Ad unit ID for mid-article fluid slot |
+| `NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE_END` | Public | Ad unit ID for end-of-article display slot |
 | `NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR` | Public | Ad unit ID for desktop sidebar slot |
-| `NEXT_PUBLIC_ADSENSE_SLOT_INARTICLE` | Public | Ad unit ID for in-article fluid slot |
 | `NEXT_PUBLIC_ADSENSE_SLOT_MULTIPLEX` | Public | Ad unit ID for autorelaxed multiplex grid |
+| `NEXT_PUBLIC_ADSENSE_SLOT_BELOW_TOOLS` | Public | Ad unit ID for display slot below calculators |
+| `NEXT_PUBLIC_ADSENSE_SLOT_IN_FEED` | Public | Ad unit ID for homepage in-feed native unit |
+| `NEXT_PUBLIC_ADSENSE_IN_FEED_LAYOUT_KEY` | Public | Layout key for homepage in-feed native unit |
 
 ---
 

@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { buildWebSite, buildOrganization } from "@/lib/jsonld";
 import { CHUNK_RECOVERY_INLINE_SCRIPT } from "@/lib/chunk-recovery";
 import { getConsentInitScript } from "@/lib/consent";
+import { ADSENSE_PUB_ID, ADSENSE_SCRIPT_SRC } from "@/lib/adsense";
 
 // ── Self-hosted fonts (downloaded from Google Fonts, same woff2 files) ────────
 // Build-time network-independent — no Google CDN fetch during `next build`.
@@ -101,9 +102,10 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  // Bing Webmaster Tools site verification
+  // Bing Webmaster Tools + Google AdSense site verification
   other: {
     'msvalidate.01': 'E16F05FA702AE155A6CBCA16F9362903',
+    'google-adsense-account': ADSENSE_PUB_ID,
   },
 };
 
@@ -170,7 +172,7 @@ export default function RootLayout({
         {/* Google AdSense — site verification + ad serving */}
         <script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9948709371742259"
+          src={ADSENSE_SCRIPT_SRC}
           crossOrigin="anonymous"
         />
       </head>
