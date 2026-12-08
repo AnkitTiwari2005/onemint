@@ -148,8 +148,10 @@ export default function PrivacyPolicyPage() {
           <h3>Cookies</h3>
           <ul>
             <li>
-              <strong>Consent cookie:</strong> The <code>onemint-cookie-consent</code> cookie
-              records whether you have accepted or declined cookies. Valid for 1 year.
+              <strong>Consent preferences:</strong> The <code>cookie_consent_v2</code> entry in
+              your browser&rsquo;s <strong>localStorage</strong> records whether you have accepted or
+              declined optional analytics and advertising cookies until you update your preferences or
+              clear site data.
             </li>
             <li>
               <strong>Analytics cookies:</strong> We use Google Analytics to

@@ -4,10 +4,13 @@ export const revalidate = 60;
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.onemint.com';
+
 export const metadata: Metadata = {
   title: 'Disclaimer',
   description: 'Read OneMint\'s complete disclaimer covering financial content, affiliate disclosures, and accuracy of information.',
   robots: { index: true, follow: true },
+  alternates: { canonical: `${SITE_URL}/disclaimer` },
 };
 
 const EFFECTIVE_DATE = 'April 19, 2026';
@@ -107,7 +110,7 @@ export default function DisclaimerPage() {
           AMFI (amfiindia.com), PFRDA (pfrda.org.in), and IRDA (irdai.gov.in).
         </p>
 
-        <h2 id="market-risk">3. Market Risk Warning</h2>
+        <h2 id="market-risk">4. Market Risk Warning</h2>
         <p>
           <strong>Investments in financial markets carry risk.</strong> The value of investments and the
           income from them can go down as well as up and is not guaranteed. You may receive back less
@@ -124,7 +127,7 @@ export default function DisclaimerPage() {
           <li><strong>Regulatory risk:</strong> Government policies (taxes, SEBI rules) can affect investment returns.</li>
         </ul>
 
-        <h2 id="past-performance">4. Past Performance Disclaimer</h2>
+        <h2 id="past-performance">5. Past Performance Disclaimer</h2>
         <p>
           <strong>Past performance is not indicative of future results.</strong> When OneMint cites
           historical returns of mutual funds, indices, or other financial products, these are for
@@ -141,7 +144,7 @@ export default function DisclaimerPage() {
           <li>Inflation adjustment (real returns)</li>
         </ul>
 
-        <h2 id="calculators">5. Calculator Disclaimer</h2>
+        <h2 id="calculators">6. Calculator Disclaimer</h2>
         <p>
           OneMint provides free financial calculators (SIP, EMI, PPF, NPS, EPF, Tax, etc.) as
           illustrative tools to help you understand concepts and estimate potential outcomes.
@@ -162,7 +165,7 @@ export default function DisclaimerPage() {
           from the respective government/regulatory websites before making decisions.
         </p>
 
-        <h2 id="affiliate">6. Affiliate Disclosure</h2>
+        <h2 id="affiliate">7. Affiliate Disclosure</h2>
         <p>
           OneMint participates in affiliate marketing programs. This means we may earn a commission
           when you click on certain links and make a purchase or sign up for a service, at no additional
@@ -180,7 +183,7 @@ export default function DisclaimerPage() {
           or &ldquo;Affiliate link&rdquo; label.
         </p>
 
-        <h2 id="accuracy">7. Accuracy of Information</h2>
+        <h2 id="accuracy">8. Accuracy of Information</h2>
         <p>
           OneMint makes every effort to provide accurate, up-to-date, and clearly sourced information.
           However, we make <strong>no representations or warranties</strong> as to the accuracy,
@@ -199,7 +202,7 @@ export default function DisclaimerPage() {
           <li>RBI: <a href="https://www.rbi.org.in" target="_blank" rel="noopener noreferrer">rbi.org.in</a></li>
         </ul>
 
-        <h2 id="contact">8. Contact</h2>
+        <h2 id="contact">9. Contact</h2>
         <p>
           If you find any factual error or have concerns about content on OneMint, please contact us
           at <a href="mailto:contact@onemint.in">contact@onemint.in</a>. We take editorial

@@ -4,14 +4,18 @@ export const revalidate = 60;
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.onemint.com';
+
 export const metadata: Metadata = {
-  title: 'Cookie Policy — OneMint',
+  title: 'Cookie Policy',
   description: 'How OneMint uses cookies and how you can control them. Clear breakdown of functional, analytics, and advertising cookies.',
+  robots: { index: true, follow: true },
+  alternates: { canonical: `${SITE_URL}/cookies` },
 };
 
 const COOKIE_TABLE = [
-  { name: 'onemint-prefs', purpose: 'Stores your theme, font size, and bookmarked articles', duration: '1 year', type: 'Functional' },
-  { name: 'cookie_consent', purpose: 'Records whether you accepted or declined optional cookies', duration: '1 year', type: 'Functional' },
+  { name: 'onemint-prefs', purpose: 'Stores your theme, font size, and bookmarked articles in localStorage', duration: 'Persistent (localStorage)', type: 'Functional' },
+  { name: 'cookie_consent_v2', purpose: 'Records whether you accepted or declined optional cookies in localStorage', duration: 'Persistent (localStorage)', type: 'Functional' },
   { name: '_ga', purpose: 'Google Analytics — distinguishes users', duration: '2 years', type: 'Analytics' },
   { name: '_ga_*', purpose: 'Google Analytics — maintains session state', duration: '2 years', type: 'Analytics' },
   { name: 'NID, DSID, IDE', purpose: 'Google AdSense — personalises and measures ads', duration: 'Session / 13 months', type: 'Advertising' },
@@ -103,7 +107,7 @@ export default function CookiePolicyPage() {
           We use the following third-party services that may set their own cookies:
         </p>
         <ul style={{ paddingLeft: 20, marginBottom: 20 }}>
-          <li style={{ marginBottom: 8 }}><strong>Google Analytics (Umami)</strong> — Privacy-first analytics using anonymised data. No cross-site tracking.</li>
+          <li style={{ marginBottom: 8 }}><strong>Google Analytics</strong> — Aggregate site analytics with Consent Mode v2 (sets analytics cookies only when you grant analytics consent).</li>
           <li style={{ marginBottom: 8 }}><strong>Google AdSense</strong> — Advertising cookies. Opt out via <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-accent)' }}>Google&apos;s Ad Settings</a>.</li>
           <li style={{ marginBottom: 8 }}><strong>Brevo (newsletter)</strong> — Used only for newsletter subscribers. No tracking on the main site.</li>
         </ul>
