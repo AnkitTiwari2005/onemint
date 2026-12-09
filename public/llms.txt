@@ -1,0 +1,78 @@
+# OneMint
+
+> An Indian knowledge publication covering personal finance, technology & AI, health & wellness, and career — featuring expert-reviewed guides and 28+ free financial and health calculators.
+
+OneMint publishes clear, actionable, jargon-free articles and free interactive tools designed primarily for Indian readers.
+
+## Main Pages
+
+- [Home](https://www.onemint.com/): Latest featured stories, trending guides, and topic highlights.
+- [All Articles](https://www.onemint.com/articles): Full archive of published guides and explainers.
+- [Topics](https://www.onemint.com/topics): Browse coverage across 12 editorial categories.
+- [Tools & Calculators](https://www.onemint.com/tools): Hub for 28+ free personal finance, tax, loan, retirement, health, and career calculators.
+- [Compare Tools](https://www.onemint.com/tools/compare): Side-by-side financial comparisons.
+- [Financial Health Check](https://www.onemint.com/tools/financial-health): Quick personal finance readiness assessment.
+- [Glossary](https://www.onemint.com/glossary): Plain-English definitions of finance, investing, tax, and tech terms.
+- [Tags](https://www.onemint.com/tags): Topic tags and curated sub-themes.
+- [Newsletter](https://www.onemint.com/newsletter): Subscribe to OneMint editorial digests.
+
+## Editorial Topics
+
+- [Personal Finance](https://www.onemint.com/topics/personal-finance): Investing, saving, taxes, and building wealth.
+- [Technology & AI](https://www.onemint.com/topics/technology-ai): Software, gadgets, AI, and the digital future.
+- [Health & Wellness](https://www.onemint.com/topics/health-wellness): Medical advice, fitness, and mental health.
+- [Career & Work](https://www.onemint.com/topics/career-work): Job market, skills, salary, and growth.
+- [Science & Space](https://www.onemint.com/topics/science-space): Discoveries, research, and the cosmos.
+- [World & Politics](https://www.onemint.com/topics/world-politics): Global affairs, policy, and geopolitics.
+- [Education & Learning](https://www.onemint.com/topics/education-learning): Courses, exams, and upskilling.
+- [Food & Nutrition](https://www.onemint.com/topics/food-nutrition): Recipes, diets, and healthy eating.
+- [Lifestyle & Home](https://www.onemint.com/topics/lifestyle-home): Living better every day.
+- [Sports & Fitness](https://www.onemint.com/topics/sports-fitness): Athletics, training, and active living.
+- [Entertainment & Culture](https://www.onemint.com/topics/entertainment-culture): Movies, music, books, and art.
+- [Travel & Places](https://www.onemint.com/topics/travel-places): Destinations, tips, and adventures.
+
+## Free Calculators & Tools
+
+- [SIP Calculator](https://www.onemint.com/tools/sip): Estimate mutual fund SIP returns.
+- [Goal SIP Calculator](https://www.onemint.com/tools/goal-sip): Monthly SIP required for a target corpus.
+- [Lumpsum Calculator](https://www.onemint.com/tools/lumpsum): One-time investment compounding calculator.
+- [Step-up SIP Calculator](https://www.onemint.com/tools/step-up-sip): SIP projections with annual percentage step-ups.
+- [FD Calculator](https://www.onemint.com/tools/fd-calculator): Fixed deposit maturity value and interest.
+- [Mutual Fund Returns Calculator](https://www.onemint.com/tools/mf-returns): CAGR and absolute returns calculation.
+- [Inflation Calculator](https://www.onemint.com/tools/inflation-calculator): Future purchasing power and inflated cost estimator.
+- [SWP Calculator](https://www.onemint.com/tools/swp): Systematic Withdrawal Plan projections.
+- [Home Loan EMI Calculator](https://www.onemint.com/tools/home-loan): Monthly housing loan EMI and amortization schedule.
+- [Rent vs Buy Calculator](https://www.onemint.com/tools/rent-vs-buy): Compare renting versus buying a home in India.
+- [Car Loan EMI Calculator](https://www.onemint.com/tools/car-loan): Auto loan monthly installment estimator.
+- [Loan Prepayment Calculator](https://www.onemint.com/tools/loan-prepayment): Interest and tenure savings from prepayments.
+- [Income Tax Calculator](https://www.onemint.com/tools/income-tax): Compare Old vs New Income Tax regimes in India.
+- [HRA Exemption Calculator](https://www.onemint.com/tools/hra-calculator): Section 10(13A) House Rent Allowance exemption.
+- [Retirement Corpus Calculator](https://www.onemint.com/tools/retirement-corpus): Target retirement savings estimator.
+- [NPS Calculator](https://www.onemint.com/tools/nps): National Pension System corpus and annuity projections.
+- [PPF Calculator](https://www.onemint.com/tools/ppf): Public Provident Fund 15-year maturity calculator.
+- [EPF Calculator](https://www.onemint.com/tools/epf): Employees' Provident Fund retirement balance estimator.
+- [Gratuity Calculator](https://www.onemint.com/tools/gratuity): Statutory gratuity payout calculation.
+- [In-Hand Salary Calculator](https://www.onemint.com/tools/take-home-salary): CTC to monthly take-home salary breakdown.
+- [Education Loan EMI Calculator](https://www.onemint.com/tools/education-loan): Student loan EMI and repayment estimator.
+- [Freelance Hourly Rate Calculator](https://www.onemint.com/tools/freelance-rate): Target hourly/project rate calculator.
+- [BMI & BMR Calculator](https://www.onemint.com/tools/bmi): Body Mass Index and Basal Metabolic Rate calculator.
+- [Calorie Requirement Calculator](https://www.onemint.com/tools/calories): Daily calorie intake estimator.
+- [Health Insurance Coverage Calculator](https://www.onemint.com/tools/health-insurance): Suggested health cover estimator.
+- [Water Intake Calculator](https://www.onemint.com/tools/water-intake): Daily hydration requirement calculator.
+
+## Publication, Contact & Policies
+
+- [About OneMint](https://www.onemint.com/about): Editorial mission and contributors.
+- [Editorial Policy](https://www.onemint.com/editorial-policy): Fact-checking, review, and correction standards.
+- [Contact Us](https://www.onemint.com/contact): Editorial inquiries, corrections, and contact@onemint.in.
+- [Advertise](https://www.onemint.com/advertise): Sponsorship and advertising inquiries.
+- [Privacy Policy](https://www.onemint.com/privacy-policy): Data collection, cookies, and Google AdSense disclosures.
+- [Terms & Conditions](https://www.onemint.com/terms): Website terms of use.
+- [Cookie Policy](https://www.onemint.com/cookies): Cookie categories and consent preferences.
+- [Disclaimer](https://www.onemint.com/disclaimer): Informational and educational disclaimer for finance, health, and policy content.
+
+## Sitemaps & Feeds
+
+- [XML Sitemap](https://www.onemint.com/sitemap.xml): Canonical URLs across articles, topics, authors, and calculators.
+- [Google News Sitemap](https://www.onemint.com/news-sitemap.xml): Recent news and timely editorial articles.
+- [RSS Feed](https://www.onemint.com/feed.xml): Latest published articles feed.

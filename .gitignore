@@ -52,6 +52,8 @@ next-env.d.ts
 
 # Scratch/temp files
 *.txt
+!public/ads.txt
+!public/llms.txt
 TECHNICAL_AUDIT_DIFF_REPORT.md
 adsense_review_content.txt
 build_*.txt

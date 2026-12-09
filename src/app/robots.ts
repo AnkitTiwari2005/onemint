@@ -9,6 +9,10 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: '*',
         allow: '/',
         disallow: ['/admin', '/admin/', '/admin/login', '/api/', '/maintenance'],
+        // Declare post-crawl usage preference for general crawlers; search/AdSense bots stay explicit below.
+        other: {
+          'Content-Signal': 'search=yes, ai-train=no',
+        },
       },
       {
         userAgent: 'Googlebot',

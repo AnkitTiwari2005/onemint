@@ -224,6 +224,16 @@ const nextConfig = {
           },
         ],
       },
+      {
+        // RFC 8288 resource discovery Link header for AI agents on homepage only
+        source: '/',
+        headers: [
+          {
+            key: 'Link',
+            value: '</llms.txt>; rel="describedby"; type="text/plain"',
+          },
+        ],
+      },
     ];
   },
 };
